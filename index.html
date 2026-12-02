@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ko" class="theme-light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCMD 3기 1강 · 모바일로 보기</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root,html.theme-dark{
+  --bg:#0f0d17;--surface:#1a1726;--surface-2:#252137;--text:#EDEDED;--text-2:#a8a3bd;
+  --accent:#a99cf0;--accent-2:#7c6be0;--border:rgba(255,255,255,0.09);
+  --hl:rgba(169,156,240,0.28);--deep:#c9c0ff;--chip:#2c2742;--yellow:rgba(250,204,21,0.3);
+  --positive:#10b981;--negative:#f43f5e;--warning:#f59e0b;
+}
+html.theme-light{
+  --bg:#f6f5fb;--surface:#ffffff;--surface-2:#efedf8;--text:#1a1a1a;--text-2:#5f5b70;
+  --accent:#8a7fd0;--accent-2:#3b2f7a;--border:rgba(40,30,90,0.10);
+  --hl:rgba(138,127,208,0.22);--deep:#3b2f7a;--chip:#e9e6f7;--yellow:#fff1a8;
+  --positive:#059669;--negative:#e11d48;--warning:#d97706;
+}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:'Noto Sans KR','Inter',sans-serif;font-size:17px;line-height:1.7;background:var(--bg);color:var(--text);letter-spacing:-0.011em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+.num,.big{font-family:'Inter','Noto Sans KR',sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 80px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:900;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.progress{height:3px;background:var(--surface-2)}
+.progress i{display:block;height:100%;width:0;background:var(--accent-2);transition:width .1s}
+.toprow{max-width:560px;margin:0 auto;padding:10px 64px 8px 16px;font-size:13px;color:var(--text-2);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{max-width:560px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:0 0 auto;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--chip);color:var(--deep);text-decoration:none;min-height:34px;display:flex;align-items:center}
+.chips a.on{background:var(--accent-2);color:#f4f2ff}
+html.theme-dark .chips a.on{color:#15121f;background:var(--accent)}
+
+/* hero */
+.hero{margin:20px 0 8px;padding:32px 22px 26px;border-radius:20px;background:linear-gradient(170deg,#8a80d2 0%,#a49be0 55%,#d9d4f3 100%);color:#fff;text-align:center}
+.hero .k{font-size:13px;opacity:.9}
+.hero h1{font-size:3rem;font-weight:900;letter-spacing:-0.03em;line-height:1.15;margin:6px 0}
+.hero .q{font-size:16px;opacity:.95}
+.hero .tbl{margin-top:20px;border-top:1px solid rgba(255,255,255,.6);text-align:left}
+.hero .tbl div{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.4);font-size:14px}
+.hero .tbl b{font-family:Inter;font-size:18px;color:#2a2160}
+.howto{font-size:14px;color:var(--text-2);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:12px 0 4px}
+.howto b{color:var(--deep)}
+
+/* chapter */
+.ch{margin-top:40px}
+.ch-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.ch-no{font-family:Inter;font-weight:900;font-size:15px;color:var(--accent)}
+.ch-title{font-size:1.5rem;font-weight:900;letter-spacing:-0.02em;line-height:1.3}
+.ch-sub{font-size:14px;color:var(--text-2);margin-bottom:14px}
+
+/* slide card */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 18px;margin:14px 0;transition:box-shadow .15s}
+.card:hover{box-shadow:0 8px 30px rgba(40,30,90,.08)}
+.pg{display:flex;justify-content:space-between;font-size:12px;color:var(--text-2);margin-bottom:6px;font-weight:500}
+.pg .p{font-family:Inter;color:var(--accent)}
+.card h3{font-size:1.5rem;font-weight:900;line-height:1.35;letter-spacing:-0.02em;margin-bottom:14px}
+.key{margin-top:16px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--surface-2);border-radius:0 10px 10px 0;font-weight:700;color:var(--deep);font-size:16px;line-height:1.6}
+.key::before{content:"핵심 한 줄";display:block;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:2px}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:700;padding:0 1px}
+mark.y{background:var(--yellow)}
+.muted{color:var(--text-2);font-size:14px}
+.lbl{font-size:12px;font-weight:700;color:var(--accent);margin:12px 0 2px;letter-spacing:.02em}
+.quote{font-size:1.35rem;font-weight:900;line-height:1.4;text-align:center;margin:10px 0}
+.quote em{font-style:normal;color:var(--accent)}
+ul.plain{list-style:none}
+ul.plain li{padding:9px 0;border-bottom:1px solid var(--border)}
+ul.plain li:last-child{border-bottom:0}
+ol.n{list-style:none;counter-reset:n}
+ol.n li{counter-increment:n;position:relative;padding:9px 0 9px 32px;border-bottom:1px solid var(--border)}
+ol.n li:last-child{border-bottom:0}
+ol.n li::before{content:counter(n);position:absolute;left:0;top:9px;font-family:Inter;font-weight:900;color:var(--accent);width:22px;text-align:center}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--deep);margin-right:4px;vertical-align:2px}
+.small{font-size:13px;color:var(--text-2)}
+
+/* scale */
+.scale{display:flex;justify-content:space-between;margin:18px 6px 4px}
+.scale span{width:44px;height:44px;border-radius:50%;border:2px solid var(--text);display:flex;align-items:center;justify-content:center;font-family:Inter;font-weight:700;font-size:18px;cursor:pointer;background:var(--surface)}
+.scale span.on{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
+.scale-l{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2)}
+
+/* stats */
+.stat{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border:0}
+.stat .big{font-size:2rem;font-weight:900;letter-spacing:-0.03em}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.stackbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 8px}
+
+/* bars */
+.bar{margin:10px 0}
+.bar .t{font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.bar .t b{font-family:Inter;white-space:nowrap}
+.bar .tr{height:10px;background:var(--surface-2);border-radius:5px;margin-top:4px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--accent);border-radius:5px;opacity:.45}
+.bar.top .tr i{opacity:1;background:var(--accent-2)}
+html.theme-dark .bar.top .tr i{background:var(--accent)}
+.bar.top .t{font-weight:700}
+
+/* flow */
+.flow{display:flex;flex-direction:column;gap:0}
+.flow .step{background:var(--surface-2);border-radius:12px;padding:12px 14px}
+.flow .step.dark{background:var(--accent-2);color:#f4f2ff}
+html.theme-dark .flow .step.dark{background:var(--accent);color:#15121f}
+.flow .step .s{font-size:12px;opacity:.75;font-weight:600}
+.flow .step b{font-size:17px}
+.arrow{text-align:center;color:var(--accent);font-size:18px;line-height:1;padding:4px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.split>div{background:var(--surface-2);border-radius:12px;padding:12px}
+.split .s{font-size:12px;color:var(--text-2);font-weight:600}
+.split b{display:block;font-size:16px;margin-top:2px}
+
+/* compare row */
+.cmp{border-top:1px solid var(--border);padding:12px 0}
+.cmp .h{font-weight:900;color:var(--deep);font-size:16px;margin-bottom:4px}
+.cmp .bad{color:var(--text-2);font-size:15px;text-decoration:line-through;text-decoration-color:rgba(120,110,160,.5)}
+.cmp .good{font-weight:700;font-size:16px}
+.cmp .good::before{content:"→ ";color:var(--accent)}
+
+/* coach */
+.coach{border-top:1px solid var(--border);padding:14px 0}
+.coach .nm{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--chip);color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:0 0 auto}
+.coach .nm b{font-size:17px}
+.coach .nm .num{font-size:13px;color:var(--accent-2);font-weight:700}
+html.theme-dark .coach .nm .num{color:var(--accent)}
+.coach p{font-size:15px;font-weight:700;margin-top:6px;color:var(--text)}
+
+/* grade */
+.grade{border:1px solid var(--border);border-radius:14px;padding:14px;margin:10px 0;background:var(--surface)}
+.grade.starred{border-color:var(--accent);box-shadow:0 0 0 2px var(--hl)}
+.grade .gh{display:flex;align-items:center;gap:10px}
+.star{width:44px;height:44px;border:0;background:var(--surface-2);border-radius:12px;font-size:22px;color:var(--accent);cursor:pointer;flex:0 0 auto}
+.grade.starred .star{background:var(--accent-2);color:#ffd84d}
+.grade .gn{font-family:Inter;font-weight:900;font-size:22px}
+.grade .gt{font-weight:700;color:var(--deep);font-size:15px}
+.grade .gs{font-size:15px;margin:8px 0 4px;font-weight:600}
+details{margin-top:6px}
+details summary{cursor:pointer;font-size:13px;color:var(--accent-2);font-weight:700;list-style:none;min-height:32px;display:flex;align-items:center}
+html.theme-dark details summary{color:var(--accent)}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋ ";}
+details[open] summary::before{content:"－ ";}
+.grade details li{font-size:14px;padding:4px 0}
+
+/* table->cards */
+.gcard{border-top:1px solid var(--border);padding:12px 0}
+.gcard .row1{display:flex;justify-content:space-between;align-items:baseline}
+.gcard .row1 b{font-family:Inter;font-size:18px}
+.gcard .why{font-weight:700;color:var(--deep);margin-top:4px}
+
+/* prompt */
+.pstep{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.pstep .no{font-family:Inter;font-weight:900;font-size:26px;color:var(--accent);line-height:1.1;width:26px;flex:0 0 auto}
+.pstep .grp{font-size:11px;color:var(--text-2);font-weight:600}
+.pstep b{font-size:17px}
+.prompt{background:var(--surface-2);border-radius:12px;padding:14px;font-size:14.5px;line-height:1.75;white-space:pre-wrap;margin-top:8px;font-family:'Noto Sans KR',sans-serif}
+.prompt .hd{color:var(--deep);font-weight:700}
+.cut{display:block;margin-top:8px;font-size:12.5px;color:var(--negative);font-weight:600}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--border);background:var(--accent-2);color:#f4f2ff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+html.theme-dark .btn{background:var(--accent);color:#15121f}
+.out{background:var(--chip);border-radius:12px;padding:12px 14px;margin-top:12px}
+.out .s{font-size:12px;font-weight:700;color:var(--accent-2)}
+html.theme-dark .out .s{color:var(--accent)}
+.out b{display:block;font-size:16px}
+.out .nx{font-size:13px;color:var(--text-2);margin-top:2px}
+.chat{border-top:1px solid var(--border);padding:12px 0}
+.bubble{border-radius:14px;padding:10px 12px;font-size:14.5px;margin:6px 0;max-width:92%}
+.bubble.me{background:var(--surface-2);margin-left:auto;border-bottom-right-radius:4px}
+.bubble.ai{background:var(--hl);border-bottom-left-radius:4px}
+.bubble .w{font-size:11px;font-weight:700;color:var(--text-2);display:block}
+.did{font-size:13px;font-weight:700;color:var(--deep)}
+.did::before{content:"AI가 한 일 · ";color:var(--accent);font-weight:600}
+.persona{border-top:1px solid var(--border);padding:12px 0}
+.persona b{font-size:16px}
+.persona .say{font-weight:700;color:var(--deep);font-size:15px}
+.qlist li{font-size:14.5px}
+.vid{border-top:1px solid var(--border);padding:12px 0}
+.vid .big{font-size:1.6rem;font-weight:900}
+.vid .ti{font-weight:700}
+.toc-end{text-align:center;margin-top:28px}
+.toc-end a{color:var(--accent-2);font-weight:700;text-decoration:none;font-size:14px}
+.foot{font-size:12px;color:var(--text-2);text-align:center;margin-top:24px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--accent-2);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:opacity .2s;z-index:2000;pointer-events:none}
+.toast.show{opacity:1}
+
+/* menu (skeleton) */
+.menu-container{position:fixed;top:8px;right:12px;z-index:1000}
+.menu-toggle{width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px}
+.menu-dropdown{display:none;position:absolute;top:50px;right:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px;min-width:170px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.menu-dropdown.open{display:block}
+.menu-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border-radius:8px;border:none;background:transparent;color:var(--text);font-family:inherit;font-size:14px;cursor:pointer;text-align:left}
+.menu-btn:hover{background:var(--surface-2)}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.animate{animation:fadeInUp .5s ease both}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}
+.reveal{transition:opacity .45s ease,transform .45s ease}
+.reveal:not(.visible){opacity:0;transform:translateY(14px)}
+.reveal.visible{opacity:1;transform:none}
+.skip-link{position:absolute;top:-40px;left:16px;background:var(--accent-2);color:#fff;padding:8px 16px;border-radius:4px;z-index:9999}
+.skip-link:focus{top:16px}
+*:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{.menu-container,.topbar{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid;box-shadow:none}.reveal{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">본문으로</a>
+
+<div class="menu-container">
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="메뉴">⋯</button>
+  <div class="menu-dropdown" id="menuDropdown">
+    <button class="menu-btn" onclick="cycleTheme()"><span>◐</span> 밝게/어둡게</button>
+    <button class="menu-btn" onclick="document.querySelectorAll('details').forEach(function(d){d.open=true});toggleMenu()"><span>＋</span> 접힌 내용 모두 펼치기</button>
+    <button class="menu-btn" onclick="window.scrollTo(0,0);toggleMenu()"><span>↑</span> 맨 위로</button>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="progress"><i id="prog"></i></div>
+  <div class="toprow" id="nowtitle">OCMD 3기 1강 · 모바일 정리본</div>
+  <nav class="chips" id="chips" aria-label="목차">
+    <a href="#c1">① 시작</a><a href="#c2">② 수익화</a><a href="#c3">③ 불변의 진리</a><a href="#c4">④ 막막한 것</a><a href="#c5">⑤ 목표·단계</a><a href="#c6">⑥ 무엇을 올릴까</a><a href="#c7">⑦ 프롬프트 8개</a>
+  </nav>
+</header>
+
+<main id="main-content" class="wrap">
+
+<!-- ================= 1. 시작 ================= -->
+<section id="c1" class="ch" data-t="① 시작">
+  <div class="hero animate">
+    <div class="k">프리미엄 클래스 3기 · 12월 1일 (화) 온라인 LIVE</div>
+    <h1>3기 1강</h1>
+    <div class="q">“오리지널 코드는 100일 동안 찾아 갑니다”</div>
+    <div class="tbl">
+      <div><span>오늘 수업</span><b>밤 9:00 – 11:30</b></div>
+      <div><span>쉬는 시간</span><b>10:15 – 10:30</b></div>
+    </div>
+  </div>
+  <div class="howto animate delay-1">
+    📱 <b>보는 법</b> · 위 버튼으로 7개 파트를 바로 이동해요. 슬라이드 46장을 <b>한 장 = 한 카드</b>로 다시 짰고, 각 카드 맨 아래 <b>핵심 한 줄</b>만 이어 읽어도 강의 흐름이 잡혀요. 원본 번호(예: 3-2)는 카드 위에 남겨 두었어요.
+  </div>
+
+  <article class="card animate delay-2">
+    <div class="pg"><span>1-2 · 1부터 5까지 · 숫자 하나</span><span class="p">2/46</span></div>
+    <h3>지금 얼마나 그렇다고 느끼시나요?</h3>
+    <div class="small" style="text-align:center">우리가 시작하면서 느끼는 대표 문장</div>
+    <div class="quote">“내 안에 콘텐츠로 쓸 <em>재료가 없다</em>”</div>
+    <div class="scale" id="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+    <div class="scale-l"><span>전혀 아니다</span><span>정말 그렇다</span></div>
+    <div class="key">수업 끝나기 직전에 한 번 더 여쭐게요. 이 숫자가 움직이는 것이 오늘 수업의 목표입니다.</div>
+  </article>
+</section>
+
+<!-- ================= 2. 수익화 ================= -->
+<section id="c2" class="ch" data-t="② 수익화" data-reveal>
+  <div class="ch-head"><span class="ch-no">02</span><h2 class="ch-title">우리의 수익화</h2></div>
+  <p class="ch-sub">2-1 ~ 2-2 · 수익화 상태</p>
+
+  <article class="card">
+    <div class="pg"><span>2-1 · 3기 540분 · 최근 석 달 사업 전체 매출</span><span class="p">3/46</span></div>
+    <h3>우리의 지금 수익화 상태</h3>
+    <div class="stackbar"><i style="width:51%;background:#c9c4ec"></i><i style="width:30%;background:#8a80d2"></i><i style="width:19%;background:#3b2f7a"></i></div>
+    <div class="stat"><span><i class="dot" style="background:#c9c4ec"></i>0원</span><span class="big">51%</span></div>
+    <div class="stat"><span><i class="dot" style="background:#8a80d2"></i>천만 원 이하</span><span class="big">30%</span></div>
+    <div class="stat"><span><i class="dot" style="background:#3b2f7a"></i>천만 원 이상</span><span class="big">19%</span></div>
+    <div class="key">처음 시작하는 분부터 천만 원 넘게 버는 분까지, <mark>540분</mark>이 고루 와 계세요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>2-2 · 이 수업을 짠 방식</span><span class="p">4/46</span></div>
+    <h3>우리 수업의 선명한 목표는 <mark>수익화</mark></h3>
+    <div class="lbl">51% · 수익이 아직 없다면</div>
+    <p style="color:var(--text);font-weight:600">수익이 만들어지는 과정을 이해하고, <mark>첫 수익</mark>을 직접 만들어 봐요</p>
+    <div class="lbl" style="margin-top:16px">49% · 수익이 이미 있다면</div>
+    <ol class="n"><li>수익을 더 키워요</li><li>시간을 덜 쓰고 벌어요</li><li>수입원을 늘려 더 안정적으로 벌어요</li></ol>
+  </article>
+</section>
+
+<!-- ================= 3. 불변의 진리 ================= -->
+<section id="c3" class="ch" data-t="③ 불변의 진리" data-reveal>
+  <div class="ch-head"><span class="ch-no">03</span><h2 class="ch-title">고통을 확인하고 덜어 주는 수업</h2></div>
+  <p class="ch-sub">3-1 ~ 3-5</p>
+
+  <article class="card">
+    <div class="pg"><span>3-1 · 제가 늘 드리는 말씀</span><span class="p">5/46</span></div>
+    <h3>반응이 살아 있는 콘텐츠의 불변의 진리</h3>
+    <div class="flow">
+      <div class="step"><span class="s">보는 이의</span><br><b>고통을 확인하고</b></div>
+      <div class="arrow">↓</div>
+      <div class="step dark"><span class="s">나와 함께하는 사람들의</span><br><b>고통을 덜어 줘라</b></div>
+    </div>
+    <div class="key">여러분의 고통을 확인하고 덜어 드리는 것, 이 수업의 목표예요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>3-2 · 오늘 1강의 고통</span><span class="p">6/46</span></div>
+    <h3>“소재가 없다”를 구체화하면</h3>
+    <div class="flow">
+      <div class="step"><b>“소재가 있는지 없는지 모르겠어요”</b></div>
+      <div class="arrow">⇅ <span class="small" style="color:var(--accent);font-weight:700">악순환</span></div>
+      <div class="step dark"><b>“방향을 전혀 못 잡겠어요”</b></div>
+    </div>
+    <div class="key">“방향을 못 잡겠다”도 시작 설문지로 보니 갈래가 나뉘었어요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>3-3 · 1기·2기 선배들도 똑같이 느꼈어요</span><span class="p">7/46</span></div>
+    <h3>선배들이 뚫은 순서는 따라가고, 막힌 조건은 피해 가요</h3>
+    <div class="lbl">출발점</div>
+    <div class="flow"><div class="step"><b>같은 고통</b> · “방향을 못 잡겠어요”</div></div>
+    <div class="split" style="margin-top:10px">
+      <div><span class="s">극복한 분들</span><b>특징·뚫은 순서</b><div class="small" style="margin-top:6px">→ 뚫리는 조건<br>순서대로 따라가요</div><b style="color:var(--positive);margin-top:6px">성공 확률 ↑</b></div>
+      <div><span class="s">극복하지 못한 분들</span><b>특징·멈춘 자리</b><div class="small" style="margin-top:6px">→ 막혀 있을 조건·<br>반드시 실패할 조건<br>미리 알고 피해 가요</div><b style="color:var(--negative);margin-top:6px">실패 확률 ↓</b></div>
+    </div>
+    <div class="key">오늘 수업도, 앞으로의 수업도 이렇게 짰어요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>3-4 · 극복한 분들이 크게 바꾼 세 가지</span><span class="p">8/46</span></div>
+    <h3>재료가 아니라, <mark>표현</mark>이 갈랐어요</h3>
+    <div class="small">위: 막힌 분들 / 아래: 뚫린 분들</div>
+    <div class="cmp"><div class="h">시선</div><div class="bad">내가 하고 싶은 이야기를 먼저 떠올린다</div><div class="good">내 재료가 남에게는 어떤 <mark>필요·고통·문제</mark>로 보일지 본다</div></div>
+    <div class="cmp"><div class="h">양</div><div class="bad">반응이 없으면 금방 멈춘다</div><div class="good">반응과 상관없이 <mark>무조건 50개</mark>까지 간다</div></div>
+    <div class="cmp"><div class="h">주제</div><div class="bad">주제가 잡히면 시작하려 한다</div><div class="good">가다 보면 주제가 잡힌다고 보고 <mark>과감하게 시도</mark>한다</div></div>
+    <div class="key">재료가 있느냐, 좋으냐보다 보는 사람 입장에서 표현할 줄 아느냐였어요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>3-5 · 제 느낌만이 아니에요</span><span class="p">9/46</span></div>
+    <h3>세계의 코치들도 같은 조언을 합니다</h3>
+    <div class="coach"><div class="nm"><span class="av">MB</span><div><b>미스터 비스트</b><br><span class="num">구독자 5억 2,800만</span></div></div><div class="small">세계에서 구독자가 가장 많은 유튜버</div>
+      <p><span class="tag">양</span>“100개 만들기 전에는 불평하지 마라”</p><p><span class="tag">양</span>“매번 하나씩만 더 낫게 만들어라”</p></div>
+    <div class="coach"><div class="nm"><span class="av">AH</span><div><b>알렉스 호르모지</b><br><span class="num">구독자 468만</span></div></div><div class="small">헬스장 하나로 시작한 사업가 · 『$100M Offers』 저자</div>
+      <p><span class="tag">양</span>“매일 꾸준히 하라. 문제는 아무도 꾸준히 안 한다는 것”</p><p><span class="tag">양</span>“60일째까지 간 사람들은 일이 넘친다고 말한다”</p></div>
+    <div class="coach"><div class="nm"><span class="av">AA</span><div><b>알리 압달</b><br><span class="num">구독자 671만</span></div></div><div class="small">의사였다가 유튜버가 된 크리에이터 · 『Feel-Good Productivity』 저자</div>
+      <p><span class="tag">시선</span>“돈은 누군가의 문제가 풀리는 데 낸다”</p><p><span class="tag">주제</span>“맞는 주제는 하다 보면 드러난다”</p></div>
+    <div class="coach"><div class="nm"><span class="av">DM</span><div><b>댄 마텔</b><br><span class="num">구독자 319만</span></div></div><div class="small">회사를 여러 번 세우고 판 창업가 · 『Buy Back Your Time』 저자</div>
+      <p><span class="tag">시선</span>“내가 도울 수 있는 문제를 가진 사람에게 말하라”</p><p><span class="tag">주제</span>“준비됐다고 느낄 날은 오지 않는다. 그냥 시작하라”</p></div>
+    <div class="small">구독자 수: 각 유튜브 채널(2026년 11월 30일) · 말: 각 코치 유튜브 영상 대본(2024~2026)을 우리말로 옮김</div>
+    <div class="key">오프닝 컨퍼런스에서 결심한 내용과 일치하죠?</div>
+  </article>
+</section>
+
+<!-- ================= 4. 막막한 것 ================= -->
+<section id="c4" class="ch" data-t="④ 막막한 것" data-reveal>
+  <div class="ch-head"><span class="ch-no">04</span><h2 class="ch-title">무엇이 막막한가</h2></div>
+  <p class="ch-sub">4-1 ~ 4-5 · 신청서 응답과 Grade G1~G12</p>
+
+  <article class="card">
+    <div class="pg"><span>4-1 · 신청서 · 지금 가장 막막한 것 한 가지</span><span class="p">10/46</span></div>
+    <h3>1등은 <mark>191분</mark>이 골랐어요</h3>
+    <div class="bar top"><div class="t"><span>내 경험 중 무엇을 콘텐츠로 만들지 모르겠어요</span><b>191명</b></div><div class="tr"><i style="width:100%"></i></div></div>
+    <div class="bar"><div class="t"><span>남들과 다른 나만의 이야기가 없는 것 같아요</span><b>57명</b></div><div class="tr"><i style="width:29.8%"></i></div></div>
+    <div class="bar"><div class="t"><span>시간과 체력이 부족해 꾸준히 올리기 어려워요</span><b>53명</b></div><div class="tr"><i style="width:27.7%"></i></div></div>
+    <div class="bar"><div class="t"><span>올려도 보는 사람이 적고 반응이 없어요</span><b>41명</b></div><div class="tr"><i style="width:21.5%"></i></div></div>
+    <div class="bar"><div class="t"><span>반응은 있는데 문의나 구매로 이어지지 않아요</span><b>37명</b></div><div class="tr"><i style="width:19.4%"></i></div></div>
+    <div class="bar"><div class="t"><span>AI를 어디에 어떻게 써야 할지 모르겠어요</span><b>35명</b></div><div class="tr"><i style="width:18.3%"></i></div></div>
+    <div class="bar"><div class="t"><span>얼굴을 드러내거나 지인에게 보이는 게 망설여져요</span><b>26명</b></div><div class="tr"><i style="width:13.6%"></i></div></div>
+    <div class="bar"><div class="t"><span>무엇을 얼마에 팔아야 할지 모르겠어요</span><b>21명</b></div><div class="tr"><i style="width:11%"></i></div></div>
+    <div class="key">1등과 2등을 더하면 절반이 넘어요 · 248분 (54%)</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>4-2 ~ 4-5 · 오콘목달 Grade G1 to G12</span><span class="p">11–14/46</span></div>
+    <h3>내 말 같은 Grade에 별표를 쳐 보세요</h3>
+    <p class="muted">☆를 누르면 별표가 저장돼요. <b>＋자주 하는 혼잣말</b>을 펼쳐서 두 줄 이상 내 말 같으면 그 Grade예요.</p>
+    <div id="grades"></div>
+    <div class="key">두 줄 이상 내 말 같다면, 높은 확률로 내가 지금 그 Grade인 거예요.</div>
+  </article>
+</section>
+
+<!-- ================= 5. 목표·단계 ================= -->
+<section id="c5" class="ch" data-t="⑤ 목표·단계" data-reveal>
+  <div class="ch-head"><span class="ch-no">05</span><h2 class="ch-title">무엇을 원하나 · 단계마다 막히는 곳</h2></div>
+  <p class="ch-sub">5-1 ~ 6-2</p>
+
+  <article class="card">
+    <div class="pg"><span>5-1 · 신청서에 적어주신 목표</span><span class="p">15/46</span></div>
+    <h3>100일 동안 이루고 싶은 것, 1·2·3위</h3>
+    <div class="stat"><div><span class="lbl" style="margin:0">01</span><br><b>내 이야기와 내 방향 찾기</b><div class="small">1단계부터 10단계까지, 모든 단계에서 나온 바람</div></div><span class="big">200분</span></div>
+    <div class="stat"><div><span class="lbl" style="margin:0">02</span><br><b>첫 판매 해 보기</b><div class="small">“첫 수익 내 보기. 10만 원도 만족.”</div></div><span class="big">134분</span></div>
+    <div class="stat"><div><span class="lbl" style="margin:0">03</span><br><b>이번엔 끝까지 가기</b><div class="small">조에 바라는 것 1위도 “같이 꾸준히 해낼 힘” · 292분</div></div><span class="big">110분</span></div>
+    <div class="key">오늘은 그중 첫째, 내 이야기부터 시작해요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>6-1 · 신청서 · 지금 나에게 해당하는 문장</span><span class="p">16/46</span></div>
+    <h3>Grade 1, 2가 이 방에서 가장 많은 자리예요</h3>
+    <p class="small">고른 것 중 가장 높은 것으로 셈</p>
+    <div id="gradebars"></div>
+    <div class="key">Grade 1, 2는 뒤처진 자리가 아니에요. <mark>열 분 중 여섯 분</mark>이 넘게 여기 계세요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>6-2 · Grade 묶음 다섯 · 가장 막막한 것 1위</span><span class="p">17/46</span></div>
+    <h3>똑같이 “막막해요”인데, 원인이 달라요</h3>
+    <div class="gcard"><div class="row1"><b>G1</b><span class="small">135명 · 56%</span></div><div class="small">1위: 무엇을 콘텐츠로 만들지 모르겠어요</div><div class="why">내 눈으로만 보니 평범해 보여요</div><div class="small">아직 올려 보지 않아, 무엇이 통할지 알려 줄 단서가 없어요</div></div>
+    <div class="gcard"><div class="row1"><b>G2</b><span class="small">160명 · 48%</span></div><div class="small">1위: 무엇을 콘텐츠로 만들지 모르겠어요</div><div class="why">몇 개의 반응으로 방향을 정해요</div><div class="small">반응이 쌓이기 전에 ‘이 길이 아닌가’ 하고 멈춰요</div></div>
+    <div class="gcard"><div class="row1"><b>G3~G6</b><span class="small">86명 · 33%</span></div><div class="small">1위: 무엇을 콘텐츠로 만들지 모르겠어요</div><div class="why">아이디어는 많은데 고를 기준이 없어요</div><div class="small">보는 사람이 무엇을 묻는지 모른 채 내 생각끼리 견줘요</div></div>
+    <div class="gcard"><div class="row1"><b>G7~G8</b><span class="small">44명 · 36%</span></div><div class="small">1위: 반응은 있는데 구매로 안 이어져요</div><div class="why">관심은 끄는데 망설임은 못 풀어 줘요</div><div class="small">손님이 사기 전에 묻는 것에 답하는 콘텐츠가 적어요</div></div>
+    <div class="gcard"><div class="row1"><b>G9~G10</b><span class="small">36명 · 36%·25%</span></div><div class="small">1위: AI를 어디에 쓸지 · 시간과 체력</div><div class="why">일은 커졌는데 여전히 혼자 다 해요</div><div class="small">무엇을 AI와 사람에게 넘길지 아직 나누지 않았어요</div></div>
+  </article>
+</section>
+
+<!-- ================= 6. 무엇을 올릴까 ================= -->
+<section id="c6" class="ch" data-t="⑥ 무엇을 올릴까" data-reveal>
+  <div class="ch-head"><span class="ch-no">06</span><h2 class="ch-title">막막함을 미리 막는 주제 고르기</h2></div>
+  <p class="ch-sub">7-1 ~ 7-5</p>
+
+  <article class="card">
+    <div class="pg"><span>7-1 · 6-2의 다섯 원인을 위에서 내려다보면</span><span class="p">18/46</span></div>
+    <h3>막막함을 펼쳐 보면, 결국 “무엇을 올릴까”예요</h3>
+    <ul class="plain">
+      <li><b>G1</b> · 내 눈으로만 보니 평범해 보여요</li>
+      <li><b>G2</b> · 몇 개의 반응으로 방향을 정해요</li>
+      <li><b>G3~G6</b> · 아이디어는 많은데 고를 기준이 없어요</li>
+      <li class="muted"><b>G7~G8</b> · 관심은 끄는데 망설임은 못 풀어 줘요</li>
+      <li class="muted"><b>G9~G10</b> · 일은 커졌는데 여전히 혼자 다 해요</li>
+    </ul>
+    <div class="arrow">↓ 결국 하나로 모여요</div>
+    <div class="flow"><div class="step dark" style="text-align:center"><b style="font-size:22px">무엇을 올릴까</b><br><span class="s">주제와 소재 고르기</span></div></div>
+    <p class="small" style="margin-top:8px">G1~G6 · 열 분 중 여덟 분이 넘게 1위 고민이 “무엇을 콘텐츠로”<br>G7~G10 · 망설임에 답할 주제, 그 고르는 일을 AI에 넘기기</p>
+    <div class="key">가장 많은 고민이, 어떻게 보면 다 <mark>주제 선정</mark>이에요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>7-2 · 항공뷰로 미리 막아 보기</span><span class="p">19/46</span></div>
+    <h3>좋은 주제는 미리 알아볼 수 있어요</h3>
+    <div class="cmp"><div class="lbl" style="margin:0">첫째</div><div class="h">“소재가 되네”</div><div>내 삶의 이야기가 소재가 된다고 느껴진다</div><div class="small">막아 주는 막막함: “제 이야기가 있긴 한 건지 모르겠어요” · G1</div></div>
+    <div class="cmp"><div class="lbl" style="margin:0">둘째</div><div class="h">반응이 나온 사례</div><div>반응이 나올 소재라는 걸 실제 사례로 확인한다</div><div class="small">막아 주는 막막함: “올려도 반응이 안 나와요” · G2</div></div>
+    <div class="cmp"><div class="lbl" style="margin:0">셋째</div><div class="h">코스 요리 순서</div><div>많은 아이디어를 어떤 순서로 낼지 추천받는다</div><div class="small">막아 주는 막막함: “뭘 먼저 올려야 할지 모르겠어요” · G3~G6</div></div>
+    <div class="key">이 세 가지는 AI 시대에는 미리 확인할 수 있어요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>7-3 · 오리지널 코드 챗봇을 써 본 뒤, 카페에 남긴 글</span><span class="p">20/46</span></div>
+    <h3>문장은 받았는데, 콘텐츠가 안 그려졌죠</h3>
+    <ul class="plain">
+      <li>“어디서부터 어떻게 정리해야 하는지 모르겠더라고요.” <span class="small">11/16 · 숙제 글</span></li>
+      <li>“릴스는 어떤 식으로 기획해야 좋을지 아직 감이 잘 안 오거든요.” <span class="small">11/23 · 오리지널 코드를 찾은 뒤</span></li>
+      <li>“릴스가 아닌데… 이게 맞나 모르겠어요.” <span class="small">11/17 · 글 제목</span></li>
+    </ul>
+    <div class="flow" style="margin-top:10px"><div class="step" style="text-align:center"><b>챗봇이 내 문장을 찾아 줌</b></div></div>
+    <div class="split" style="margin-top:10px">
+      <div style="background:var(--accent-2);color:#f4f2ff"><span class="s" style="color:#d9d4f3">감 잡은 분</span><b>바로 올려 봐요</b><div style="font-size:12px;margin-top:4px">개강 전 챗봇과 밤마다 수다 → 일상 릴스, 이틀 만에 1만 뷰</div></div>
+      <div><span class="s">막힌 분</span><b>그려지지 않아요</b><div class="small">릴스? 블로그? 스레드?</div></div>
+    </div>
+    <div class="key">그래서 이 막막함까지 덜어 주는 <mark>스킬</mark>을 드려요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>7-4 · 스킬을 처음 들으시는 분께</span><span class="p">21/46</span></div>
+    <h3>스킬은 “이렇게 하면 된다”는 절차를 묶은 거예요</h3>
+    <div class="lbl">작업 절차 (예)</div>
+    <ol class="n"><li>재료를 쏟아 낸다</li><li>보는 사람의 질문을 모은다</li><li>제목과 첫 줄을 고른다</li></ol>
+    <div class="arrow">↓</div>
+    <div class="flow"><div class="step dark" style="text-align:center"><b>스킬</b><br><span class="s">절차를 하나로 묶음</span></div></div>
+    <div class="arrow">↓</div>
+    <p style="text-align:center;color:var(--text)"><b>“이 일 시작하자”</b><br><span class="small">한마디면 AI가 1 → 2 → 3을 하나씩 밟아요</span></p>
+    <div class="key">스킬을 드리기 전에, 어떤 절차로 주제를 정하면 유리한지 먼저 보여 드릴게요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>7-5 · 1·2기와 달라진 것</span><span class="p">22/46</span></div>
+    <h3>캐는 일은 스킬이, 대답은 여러분이</h3>
+    <div class="cmp"><div class="h">1·2기 · 내가 직접 캤어요</div><div class="bad">강점 찾기 · 자주 받은 질문 적기 · 좋아하는 것 적기</div></div>
+    <div class="cmp"><div class="h">3기 · 스킬이 묻고, 나는 대답해요</div>
+      <div class="good">스킬이 <mark>여덟 곳</mark>에서 재료를 물어요</div><div class="good">그때 캐던 곳은 질문 안에 그대로 있어요</div><div class="good">나는 <mark>많이, 길게</mark> 대답하면 돼요</div></div>
+    <div class="key">여러분이 하실 일은 하나예요. 스킬이 물으면, 많이 대답하기.</div>
+  </article>
+</section>
+
+<!-- ================= 7. 프롬프트 8개 ================= -->
+<section id="c7" class="ch" data-t="⑦ 프롬프트 8개" data-reveal>
+  <div class="ch-head"><span class="ch-no">07</span><h2 class="ch-title">오늘 밤 할 것 · 프롬프트 8개</h2></div>
+  <p class="ch-sub">8-1 ~ 9-8a</p>
+
+  <article class="card">
+    <div class="pg"><span>8-1 · 오늘 밤 할 것</span><span class="p">23/46</span></div>
+    <h3>이 순서대로 프롬프트 8개를 넣어 보세요</h3>
+    <a href="#p1" class="pstep" style="text-decoration:none;color:inherit"><span class="no">1</span><div><span class="grp">나를 꺼내기</span><br><b>인터뷰 PD 세우기</b><div class="small">AI가 묻고, 나는 대답해요 · 세 단계 · 15~20분</div></div></a>
+    <a href="#p2" class="pstep" style="text-decoration:none;color:inherit"><span class="no">2</span><div><span class="grp">보는 사람 쪽으로</span><br><b>보는 사람 세우기</b></div></a>
+    <a href="#p3" class="pstep" style="text-decoration:none;color:inherit"><span class="no">3</span><div><span class="grp">보는 사람 쪽으로</span><br><b>질문 쏟아내기</b></div></a>
+    <a href="#p4" class="pstep" style="text-decoration:none;color:inherit"><span class="no">4</span><div><span class="grp">보는 사람 쪽으로</span><br><b>질문 분포 보기</b></div></a>
+    <a href="#p5" class="pstep" style="text-decoration:none;color:inherit"><span class="no">5</span><div><span class="grp">시장과 돈</span><br><b>시장 둘러보기</b></div></a>
+    <a href="#p6" class="pstep" style="text-decoration:none;color:inherit"><span class="no">6</span><div><span class="grp">시장과 돈</span><br><b>돈 버는 모습 보기</b></div></a>
+    <a href="#p7" class="pstep" style="text-decoration:none;color:inherit"><span class="no">7</span><div><span class="grp">제목과 정리</span><br><b>제목과 첫 줄</b></div></a>
+    <a href="#p8" class="pstep" style="text-decoration:none;color:inherit;border:0"><span class="no">8</span><div><span class="grp">제목과 정리</span><br><b>오늘 밤 남길 기록</b></div></a>
+    <p class="small" style="margin-top:8px">1은 나를, 2~4는 보는 사람을, 5~6은 시장과 돈을, 7~8은 제목과 정리를 봐요. 순서를 지키면 대체로 결과가 나와요.</p>
+    <div class="key">한 대화창에서 1번부터 차례로 넣으세요. <mark>5번은 검색되는 AI</mark>에서 넣어요.</div>
+  </article>
+
+  <!-- P1 -->
+  <article class="card" id="p1">
+    <div class="pg"><span>9-1 · 1 / 8</span><span class="p">24/46</span></div>
+    <h3>1. 인터뷰 PD 세우기</h3>
+    <div class="cmp"><div class="lbl" style="margin:0">1단계</div><div class="h">역할 맞추기</div><div class="small">AI가 자기 역할과 걸리는 시간을 먼저 말해요. 맞으면 <b>“진행하자”</b>라고 답해요.</div></div>
+    <div class="cmp"><div class="lbl" style="margin:0">2단계 · 질문 5개</div><div class="h">나를 알아 가기</div><div class="small">소개 · 가고 싶은 방향 · 파는 것 · 조심할 것 · 오리지널 코드 한 줄</div></div>
+    <div class="cmp"><div class="lbl" style="margin:0">3단계 · 질문 7개 · 15분쯤</div><div class="h">재료 캐기</div><div class="small">잘해 낸 것 · 빠져드는 것 · 빨리 느는 것 · 사람들이 기대하는 것</div></div>
+    <div class="lbl">힘들면 이렇게 말하세요</div>
+    <p style="color:var(--text)"><b>“넘어가”</b> <span class="small">그 질문은 건너뛰어요</span><br><b>“여기까지”</b> <span class="small">지금까지 모은 것으로 바로 목록을 만들어요</span></p>
+    <p class="small">질문 4가 끝나면 AI가 한 번 멈추고, 더 갈지 여기서 넘어갈지 물어봐요.</p>
+    <div class="out"><span class="s">이 단계에서 나오는 것</span><b>내 말 그대로 적힌 재료 목록</b><div class="nx">다음 → 2. 보는 사람 세우기</div></div>
+    <details><summary>프롬프트 전체 글 보기 (9-1b)</summary>
+<div class="prompt" id="t1">지금부터 저를 인터뷰하는 기획 PD가 되어 주세요.
+
+<span class="hd">[이 대화의 목적]</span>
+제 삶에서 콘텐츠 소재가 될 재료를 찾는 거예요.
+사람들은 대체로 자기 경험을 "별거 아니다"라고 낮춰 봐요. 저도 그래요.
+그 경험이 어떻게 콘텐츠가 되는지도 잘 몰라요.
+그래서 지금은 재료를 모으는 단계예요. 콘텐츠로 바꾸는 일은 뒤에서 할 거예요.
+
+<span class="hd">[대화하는 법]</span>
+- 저에게는 존댓말로, 점잖고 다정하게 말해 주세요. 따옴표 안의 문장도 그대로 읽지 말고 대화 분위기에 맞게 바꿔 말해 주세요.
+- 한 번에 질문 하나만 해 주세요.
+- 제가 답하면 먼저 반응해 주세요. 제 말 중 어느 대목이, 보는 사람에게 왜 재미있을지 짚어 주세요. 반응은 세 문장 안으로 해 주세요.
+- 그다음 더 구체적으로 물어 주세요. 언제, 어디서, 누가 뭐라고 했는지, 숫자, 그때 든 마음.
+- 제가 "별거 아닌데", "다들 그렇잖아요", "이유는 없어" 하고 넘기는 대목이 나오면 거기를 더 물어 주세요.</div>
+<span class="cut">⚠ PDF에는 여기까지만 담겨 있어요. 나머지는 원본 숙제 페이지의 [전체 복사]로 받으세요.</span>
+<div class="btns"><button class="btn" onclick="copyT('t1')">보이는 부분 복사</button></div>
+    </details>
+    <div class="key">AI가 묻고, 나는 대답해요. 15~20분이면 재료 목록이 나와요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>9-1c · 1 / 8 · 대화 예시</span><span class="p">26/46</span></div>
+    <h3>1번을 넣으면 이런 대화가 오가요</h3>
+    <div class="chat">
+      <div class="bubble me"><span class="w">내가 한 말</span>“너무 많지. 평범하다고 하던 사람들이 인플루언서가 되고 사업가가 되고… 선생님이 은인이에요라고 찾아오는 사람은 너무 많은”</div>
+      <div class="bubble ai"><span class="w">AI가 한 말</span>지금 말씀은 수백 명을 한 문장으로 묶은 이야기예요. 보는 사람은 한 사람의 이야기에 멈춰요. <b>“은인이에요”라고 말한 분들 중에, 지금 가장 먼저 얼굴이 떠오르는 한 분은 누구예요?</b></div>
+      <div class="did">뭉뚱그린 답을 한 사람으로 좁혔어요</div>
+    </div>
+    <div class="chat">
+      <div class="bubble me"><span class="w">내가 한 말</span>“한 아기 엄만데, 2개월 만에 팔로워 1만 명이 됐어. 승무원 일을 너무 힘들어했거든. 그만둘 용기를 갖게 됐고 실제로 그만뒀어.”</div>
+      <div class="bubble ai"><span class="w">AI가 한 말</span>보는 사람은 “2개월에 1만 명”보다 “힘들어하던 일을 실제로 그만뒀다”에서 멈출 거예요. 숫자는 부럽기만 한데, 그만둘 용기는 자기 이야기로 들리거든요.<br><span class="small">질문 1-2 / 7</span><br><b>그분은 처음에 무엇을 올리고 있었고, 당신은 뭐라고 말해 줬나요?</b></div>
+      <div class="did">어느 대목이 왜 좋은지 짚고, 번호를 붙여 더 물었어요</div>
+    </div>
+    <div class="chat">
+      <div class="bubble me"><span class="w">내가 한 말</span>“아기 사진을 올리고 있었어. 예쁜 가족 사진인데 보는 사람에게는 팔로우할 이유가 없는 사진이었어. ‘나도 애를 이렇게 키워 봐야겠다’ 싶은 걸 만들어 보라고 했더니, 수면 교육 콘텐츠로 난리가 난 거야.”</div>
+      <div class="bubble ai"><span class="w">재료 목록에 이렇게 남아요</span><b>재료 1. 아기 사진을 올리던 승무원 엄마</b><br>“보는 사람에게는 팔로우할 이유가 없는 사진” / “수면 교육 콘텐츠를 올리더니 그걸로 난리가 난 거야”</div>
+      <div class="did">내가 한 말 그대로 재료가 됐어요</div>
+    </div>
+    <p class="small">제가 어젯밤 직접 해 본 대화를 줄여 옮겼어요</p>
+    <div class="key">“많아요”라고만 답해도 괜찮아요. AI가 한 사람, 한 장면으로 좁혀서 다시 물어요.</div>
+  </article>
+
+  <!-- P2 -->
+  <article class="card" id="p2">
+    <div class="pg"><span>9-2 · 2 / 8</span><span class="p">27/46</span></div>
+    <h3>2. 보는 사람 세우기</h3>
+    <div class="lbl">복사해서 붙여 넣기 (전체 글)</div>
+<div class="prompt" id="t2">방금 꺼낸 재료를 궁금해할 사람을 3~5부류로 나눠 주세요.
+표로 만들지 말고, 부류마다 아래 모양으로 써 주세요.
+
+1. (누구인지 한 줄)
+- 주로 하는 고민: (한 문장)
+- 혼잣말: "(그 사람이 혼자 속으로 하는 말 한 문장)"
+- 손님 구분: [내 손님] 또는 [같은 일을 하려는 사람]
+
+재료 번호는 쓰지 마세요.
+예) 아이를 잘 키운 이야기 → 같은 학년 엄마 / 1~2년 뒤를 준비하는 엄마
+다 쓰고 나서 "빠진 사람이나 아닌 사람이 있어요?"라고 물어봐 주세요.</div>
+    <div class="btns"><button class="btn" onclick="copyT('t2')">전체 복사</button></div>
+    <div class="out"><span class="s">이 단계에서 나오는 것</span><b>궁금해할 사람 3~5부류</b><div class="nx">고민 · 혼잣말 · 손님 구분 / 다음 → 3. 질문 쏟아내기</div></div>
+    <div class="key">나를 먼저 꺼냈으니, 이제 보는 사람 차례예요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>9-2b · 2 / 8 · 결과 예시</span><span class="p">28/46</span></div>
+    <h3>2번을 넣으면 이런 결과를 받아요</h3>
+    <div class="persona"><b>1. 아이와 일상 사진을 올리는 엄마</b> <span class="tag">내 손님</span><div class="small">고민 · 꾸준히 올리는데 팔로워가 늘지 않아요.</div><div class="say">“예쁜 사진인데 왜 아무도 안 따라오지?”</div></div>
+    <div class="persona"><b>2. 회사를 그만두고 싶은 직장인</b> <span class="tag">내 손님</span><div class="small">고민 · 콘텐츠로 먹고살 수 있을지 몰라서 사표를 못 내요.</div><div class="say">“그만둘 용기는 어디서 나오는 걸까?”</div></div>
+    <div class="persona"><b>3. 콘텐츠로 손님을 데려오고 싶은 대표</b> <span class="tag">내 손님</span><div class="small">고민 · 사업은 돌아가는데 콘텐츠에는 손을 못 댔어요.</div><div class="say">“우리 회사가 콘텐츠로 될지, 물어볼 사람이 없네.”</div></div>
+    <div class="persona"><b>4. 강의나 코칭을 하는 사람, 하려는 사람</b> <span class="tag">같은 일을 하려는 사람</span><div class="small">고민 · 한 번 만든 강의안을 계속 돌려 쓰고 있어요.</div><div class="say">“이렇게 똑같이 해도 되나, 마음이 걸리는데.”</div></div>
+    <div class="persona"><b>5. 이미 손님이 있어서 내 콘텐츠가 밀리는 전문가</b> <span class="tag">같은 일을 하려는 사람</span><div class="small">고민 · 찾아오는 사람을 돌보다 보면 내 계정은 늘 뒷전이에요.</div><div class="say">“30초로는 내 이야기를 못 담는데.”</div></div>
+    <p class="small">제 재료 일곱 개로 받은 결과예요</p>
+    <div class="key">AI가 마지막에 물어요. “빠진 사람이나 아닌 사람이 있어요?” 여기서 고쳐 주면 돼요.</div>
+  </article>
+
+  <!-- P3 -->
+  <article class="card" id="p3">
+    <div class="pg"><span>9-3 · 3 / 8</span><span class="p">29/46</span></div>
+    <h3>3. 질문 쏟아내기</h3>
+    <ol class="n">
+      <li><b>AI가 먼저 달력을 봐요.</b> 곧 무슨 일이 있는지 적어요.<div class="small">1주일 안 · 2~3주 안 · 3개월 안</div></li>
+      <li><b>사람마다 나에게 물어볼 만한 질문을 10개씩</b> 써요.<div class="small">예) “사교육비 얼마 썼어?”, “학원은 어디 다녔어?”</div></li>
+      <li>그중 두세 개는 <b>그 시기라서 궁금해질 질문</b>이에요.<div class="small">예) 크리스마스를 앞두고 → “아이 사진, 어떻게 올려야 해요?”</div></li>
+    </ol>
+    <details><summary>프롬프트 전체 글 보기 (9-3a)</summary>
+<div class="prompt" id="t3">부류마다 그 사람이 저에게 실제로 물어볼 질문을 10개씩 써 주세요. 그 사람 말투 그대로.
+예) "사교육비 얼마 썼어?", "지원서는 몇 장 썼어?", "학원은 어디 다녔어?"
+
+쓰기 전에 오늘 날짜를 말하고, 앞으로 다가올 일을 세 칸으로 먼저 적어 주세요. 오늘 날짜를 모르면 저에게 물어봐 주세요.
+- 1주일 안에 오는 일
+- 2~3주 안에 오는 일
+- 3개월 안에 오는 일
+명절, 기념일, 방학, 입학·졸업, 시험, 연말·새해, 계절이 바뀌는 때처럼 날짜가 정해진 일 중에서, 제 재료나 보는 사람과 닿는 것만 골라 주세요.
+닿는 일이 없는 칸은 "없음"이라고 써 주세요.
+
+부류마다 질문 10개 중 2~3개는 그 다가올 일 때문에 지금 묻게 될 질문으로 써 주세요.
+그런 질문 끝에는 (2~3주 안 · 크리스마스)처럼 언제 무슨 일인지 붙여 주세요. 억지로 끼워 넣지는 마세요.</div>
+<div class="btns"><button class="btn" onclick="copyT('t3')">전체 복사</button></div>
+    </details>
+    <div class="out"><span class="s">이 단계에서 나오는 것</span><b>사람마다 질문 10개 + 곧 다가올 일 세 칸</b><div class="nx">다음 → 4. 질문 분포 보기</div></div>
+    <div class="key">질문이 쏟아지면, 내 재료가 꽤 재밌다는 게 보여요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>9-3b · 3 / 8 · 결과 예시</span><span class="p">31/46</span></div>
+    <h3>3번을 넣으면 이런 결과를 받아요</h3>
+    <div class="lbl">① AI가 먼저 달력을 봐요 · 오늘은 12월 1일 화요일</div>
+    <ul class="plain">
+      <li><span class="small">1주일 안</span><br>없음</li>
+      <li><span class="small">2~3주 안</span><br><b>크리스마스 준비 기간</b></li>
+      <li><span class="small">3개월 안</span><br><b>연말과 새해 · 겨울방학 · 설날(2월 6일) · 3월 새 학기와 입학</b></li>
+    </ul>
+    <details><summary>② 아이와 일상 사진을 올리는 엄마 · 질문 10개</summary>
+      <ol class="n qlist">
+        <li>아기 사진만 올리면 왜 팔로워가 안 늘어요?</li><li>그 승무원 엄마는 수면 교육 말고 뭘 또 올렸어요?</li><li>2개월 만에 1만 명, 진짜예요? 하루에 몇 개 올렸대요?</li><li>저는 전문가도 아닌데 뭘 알려 줘요?</li><li>아이 얼굴이 나와도 괜찮을까요?</li><li>애 재우고 나면 밤 10시인데, 그 시간에 뭘 만들 수 있어요?</li><li>예쁜 가족 사진은 이제 올리면 안 돼요?</li>
+        <li><b>크리스마스에 아이 사진 찍을 건데, 어떻게 올려야 따라오고 싶은 글이 돼요?</b> <span class="tag">2~3주 안·크리스마스</span></li>
+        <li><b>겨울방학에 애가 종일 집에 있는데, 그 시간에 콘텐츠를 할 수 있을까요?</b> <span class="tag">3개월 안·겨울방학</span></li>
+        <li><b>새해부터 제대로 해 보고 싶은데, 1월 첫 글로 뭘 올려요?</b> <span class="tag">3개월 안·새해</span></li>
+      </ol>
+    </details>
+    <details><summary>③ 회사를 그만두고 싶은 직장인 · 질문 10개</summary>
+      <ol class="n qlist">
+        <li>그 승무원은 팔로워 몇 명일 때 그만뒀어요?</li><li>그만두기 전에 콘텐츠로 버는 돈이 얼마나 있었어요?</li><li>회사 다니면서 하루에 몇 시간 썼어요?</li><li>회사에 들키면 어떡해요? 얼굴 내놔도 돼요?</li><li>저는 내세울 게 없는데 무슨 주제로 해요?</li><li>팔로워 1만 명이면 월급만큼 벌어요?</li><li>그만두고 후회한 사람은 없어요?</li>
+        <li><b>설에 부모님 뵙는데, 회사 그만둔다는 말을 어떻게 꺼내요?</b> <span class="tag">3개월 안·설날</span></li>
+        <li><b>연말까지만 다니고 그만둘까 하는데, 그 전에 뭘 해 놔야 해요?</b> <span class="tag">3개월 안·연말</span></li>
+        <li><b>새해 목표에 “올해는 퇴사”라고 적었어요. 1월에 뭐부터 시작해요?</b> <span class="tag">3개월 안·새해</span></li>
+      </ol>
+    </details>
+    <p class="small">제 재료로 돌려 본 결과예요 · 다섯 부류 중 두 부류만 옮겼어요</p>
+    <div class="key">닿는 일이 없으면 AI가 “없음”이라고 비워 둬요. 억지로 끼워 넣지 않아요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>9-3c · 4 / 8 · 왜 필요한가요</span><span class="p">32/46</span></div>
+    <h3>질문이 50개 나왔어요. 어디부터 답할까요?</h3>
+    <p style="color:var(--text)">3번이 끝나면 다섯 부류에게서 질문이 10개씩, <b>50개</b>. 다 좋아 보여서 고르지 못해요. 그대로 두면 <mark>사람들이 많이 묻는 것</mark>이 아니라 <mark>내가 하고 싶은 말</mark>부터 올리게 돼요.</p>
+    <div class="lbl">4번이 하는 일 · 세 번 걸러요</div>
+    <div class="flow">
+      <div class="step"><span class="s">50 → 갈래 5~7개</span><br><b>어디에 몰렸나</b><div class="small">비슷한 질문끼리 묶고, 가장 많이 몰린 갈래에 [1위]</div></div>
+      <div class="arrow">↓</div>
+      <div class="step"><span class="s">7 [형광펜]</span><br><b>무엇을 먼저 답할까</b><div class="small">여러 사람이 똑같이 묻고, 곧 다가올 일과 관련 있고, 내 경험으로 답할 수 있는 질문만. 언제 올리면 좋은지도 같이.</div></div>
+      <div class="arrow">↓</div>
+      <div class="step dark"><span class="s">1 ★ 갈래</span><br><b>나는 어디에 할 말이 많나</b><div style="font-size:13px">마지막은 내가 골라요. AI가 하나를 권해 주지만, 정하는 건 나예요.</div></div>
+    </div>
+    <div class="out"><span class="s">4번을 하고 나면</span><b>먼저 답할 질문 7개</b><div class="nx">질문마다 올릴 날짜와 쓸 재료가 붙어 있어요</div><b style="margin-top:6px">5번에서 살펴볼 갈래 1개</b><div class="nx">이 갈래로 시장을 둘러봐요</div></div>
+    <p class="small" style="margin-top:8px">앞에서 본 셋째 조건(코스 요리 순서)이에요. 아이디어가 많은 건 좋은 거예요. 순서만 추천받으면 돼요.</p>
+    <div class="key">많이 묻는 것 가운데, 내가 답할 수 있는 것부터. 4번이 그 순서를 골라 줘요.</div>
+  </article>
+
+  <!-- P4 -->
+  <article class="card" id="p4">
+    <div class="pg"><span>9-4 · 4 / 8</span><span class="p">33/46</span></div>
+    <h3>4. 질문 분포 보기</h3>
+    <ol class="n">
+      <li>비슷한 질문끼리 <b>갈래</b>로 묶어서 보여 줘요. 질문은 하나도 빼지 않아요.</li>
+      <li>질문이 가장 많이 몰린 갈래에 <b>[1위]</b>를 붙여요.</li>
+      <li>그중 눈여겨볼 질문에는 <b>[형광펜]</b>을 쳐요. 아래 셋 중 두 가지 이상에 해당:<div class="small">· 여러 사람이 똑같이 궁금해하는 질문<br>· 곧 다가올 일과 관련 있는 질문 (크리스마스, 새해 같은)<br>· 내 경험으로 대답해 줄 수 있는 질문</div></li>
+      <li>형광펜을 친 질문마다 세 가지를 알려 줘요.<div class="small">왜 골랐는지 · 언제 올리면 좋은지 · 내 어떤 경험으로 답하면 되는지</div></li>
+      <li>마지막에 갈래 하나를 고르게 도와줘요. AI가 하나를 권해 주고, 어떻게 답하면 되는지도 알려 줘요. 내가 고른 갈래에 <b>★</b>가 붙어요.</li>
+    </ol>
+    <details><summary>프롬프트 전체 글 보기 (9-4a)</summary>
+<div class="prompt" id="t4">쏟아낸 질문을 갈래로 묶어 주세요. (예: 정보 / 비용 / 전략·방법 / 마음·위로 / 후기)
+질문을 줄이거나 빼지 말고, 갈래마다 그 안의 질문을 모두 다시 적어 주세요.
+
+<span class="hd">1. 갈래마다 질문 수와 그 갈래가 나온 부류 수를 적어 주세요. 질문이 가장 많은 갈래에 [1위]를 붙여 주세요. 파는 것이 있으면 손님 부류의 질문이 많은 갈래를 먼저 보여 주세요.</span>
+
+<span class="hd">2. 눈여겨볼 질문 앞에 [형광펜]을 붙여 주세요. 아래 세 가지 중 두 가지 이상에 맞는 질문이에요. 갈래마다 많아야 3개, 모두 합쳐 7개 안쪽으로 골라 주세요.</span>
+- 여러 부류가 겹쳐서 묻는다.
+- 다가올 일과 맞물린다. (1주일 안 / 2~3주 안 / 3개월 안)
+- 제가 꺼낸 재료로, 제 경험을 들어 답할 수 있다.
+
+<span class="hd">3. [형광펜] 질문마다 아래 세 줄을 써 주세요.</span>
+- 왜 골랐는지</div>
+<span class="cut">⚠ PDF에는 여기까지만 담겨 있어요. 나머지는 원본 숙제 페이지의 [전체 복사]로 받으세요.</span>
+<div class="btns"><button class="btn" onclick="copyT('t4')">보이는 부분 복사</button></div>
+    </details>
+    <div class="out"><span class="s">이 단계에서 나오는 것</span><b>갈래별 질문 전체 · [1위] · [형광펜] · ★</b><div class="nx">다음 → 5. 시장 둘러보기</div></div>
+    <div class="key">1위는 숫자로 정하고, ★는 내가 골라요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>9-4b · 4 / 8 · 결과 예시</span><span class="p">35/46</span></div>
+    <h3>4번을 넣으면 이런 결과를 받아요</h3>
+    <div class="lbl">① 질문 50개가 어느 갈래에 몰렸나</div>
+    <div id="cats"></div>
+    <details><summary>② 갈래 안의 질문 · 무엇을 올릴까 [1위]</summary>
+      <ul class="plain qlist">
+        <li><mark class="y">[형광펜]</mark> 아기 사진만 올리면 왜 팔로워가 안 늘어요?</li>
+        <li>저는 전문가도 아닌데 뭘 알려 줘요?</li>
+        <li>예쁜 가족 사진은 이제 올리면 안 돼요?</li>
+        <li><mark class="y">[형광펜]</mark> 크리스마스에 아이 사진 찍을 건데, 어떻게 올려야 따라오고 싶은 글이 돼요? <span class="tag">2~3주 안·크리스마스</span></li>
+        <li><mark class="y">[형광펜]</mark> 새해부터 제대로 해 보고 싶은데, 1월 첫 글로 뭘 올려요? <span class="tag">3개월 안·새해</span></li>
+        <li>저는 내세울 게 없는데 무슨 주제로 해요?</li>
+        <li>우리 회사는 콘텐츠로 가능성이 있어 보이나요?</li>
+        <li>설 선물 주문이 몰리기 전에 올려 두면 좋은 게 있어요? <span class="tag">3개월 안·설날</span></li>
+        <li>30초로 깊은 이야기를 담는 방법이 있긴 해요?</li>
+        <li class="small">… 이 갈래에 질문 7개 더, 나머지 여섯 갈래도 같은 모양으로 나와요</li>
+      </ul>
+    </details>
+    <div class="lbl">③ 형광펜 질문마다 세 줄</div>
+    <p style="color:var(--text);font-weight:700"><mark class="y">크리스마스에 아이 사진 찍을 건데, 어떻게 올려야 따라오고 싶은 글이 돼요?</mark></p>
+    <ul class="plain">
+      <li><span class="small">왜 골랐는지</span><br>크리스마스와 맞물려요. 제 재료의 “아름다운 가족 사진”과 같은 상황이에요.</li>
+      <li><span class="small">언제 올리면 좋은지</span><br><b>12월 18일 금요일.</b> 크리스마스 일주일 전이에요.</li>
+      <li><span class="small">내 재료 중 무엇으로 답할지</span><br>재료 1번. 가족 사진과 수면 교육 콘텐츠의 차이.</li>
+    </ul>
+    <p class="small">제 재료 일곱 개로 돌려 본 결과에서 옮겼어요</p>
+    <div class="key">여기까지는 아직 짐작이에요. 사람들이 정말 찾는지는 5번에서 조회수로 확인해요.</div>
+  </article>
+
+  <!-- P5 -->
+  <article class="card" id="p5">
+    <div class="pg"><span>9-5 · 5 / 8</span><span class="p">36/46</span></div>
+    <h3>5. 시장 둘러보기</h3>
+    <div class="flow">
+      <div class="step"><span class="s">① 살펴보는 곳</span><br><b>여덟 곳</b><div class="small">유튜브 · 인스타그램 · 블로그 · 스레드 · 카페 · 지식인 · 자동완성 검색어 · 인기 게시물</div></div>
+      <div class="arrow">↓</div>
+      <div class="step"><span class="s">② 찾은 것을 둘로</span><br><b>반응이 큰 것</b><div class="small">조회수가 구독자보다 많은 영상, 작은 계정인데 잘된 것도 꼭</div><b>곳곳에서 오가는 이야기</b><div class="small">카페 질문 · 댓글 · 검색어, 숫자는 작아도 여러 곳에 있는 흔적</div></div>
+      <div class="arrow">↓</div>
+      <div class="step"><span class="s">③ 어디에 있나</span><br><b>몰린 곳</b><div class="small">물어보러 가는 곳 · 구경하러 가는 곳 · 곳마다 많다·조금·거의 없다</div></div>
+      <div class="arrow">↓</div>
+      <div class="step dark"><span class="s">④ 어디에 올릴까</span><br><b>1위와 2위</b><div style="font-size:13px">곳마다 좋은 점 · 미리 알아 둘 어려운 점 · 처음 올리기 좋은 것</div></div>
+    </div>
+    <p class="small" style="margin-top:8px">형광펜을 친 질문에 답한 콘텐츠가 실제로 반응이 큰지도 여기서 확인해요. 받는 모양은 둘 중에 골라요: <b>글로 받기</b>(사용량이 적게 들어요) · <b>그림이 보이는 보고서로 받기</b></p>
+    <details><summary>프롬프트 전체 글 보기 (9-5a)</summary>
+<div class="prompt" id="t5">★ 갈래를 놓고 시장을 샅샅이 살펴봐 주세요. [1위] 갈래가 ★와 다르면 그것도 같이 봐 주세요. 직접 검색해서 본 것만 적어 주세요.
+
+<span class="hd">1. 아래 여덟 곳을 하나씩 살펴봐 주세요.</span>
+- 유튜브 / 인스타그램 / 네이버 블로그 / 스레드 / 네이버 카페(맘카페 같은 곳) / 네이버 지식인
+- 자동완성 검색어 (네이버와 유튜브 검색창에 ★ 갈래의 낱말을 넣으면 뒤에 따라붙는 말)
+- 곳마다의 인기 게시물 (조회수, 좋아요, 댓글이 많은 것)
+열어 보지 못한 곳은 "못 봤어요"라고 쓰고, 제가 그 앱에서 직접 찾아볼 검색어를 주세요.
+
+<span class="hd">2. 찾은 것을 두 묶음으로 나눠 주세요. 섞지 마세요.</span>
+[반응이 큰 것] 그곳에서 눈에 띄게 반응이 큰 글과 영상만 골라 주세요. 조회수가 구독자 수보다 많거나, 그곳의 다른 글보다 좋아요·댓글이 훨씬 많은 것이에요. 곳마다 인기순으로 다시 찾아보고, 반응이 가장 큰 것부터 5~8개를 보여 주세요. 반응이 작은 글로 이 칸을 채우지 마세요.
+- 누가(구독자나 팔로워 수), 제목, 조회수(없으면 좋아요·댓글 수), 올린 날짜, 링크
+- 왜 반응이 컸을지 한 줄, 어떤 모양인지 한 줄 (영상, 사진 여러 장, 긴 글, 짧은 글)
+- 구독자나 팔로워가 1만 명이 안 되는데 잘된 것은 "작은 계정인데 잘됨"이라고 표시해 주세요. 적어도 2개는 찾아 주세요.</div>
+<span class="cut">⚠ PDF에는 여기까지만 담겨 있어요. 나머지는 원본 숙제 페이지의 [전체 복사]로 받으세요.</span>
+<div class="btns"><button class="btn" onclick="copyT('t5')">보이는 부분 복사</button></div>
+    </details>
+    <div class="out"><span class="s">이 단계에서 나오는 것</span><b>반응이 큰 것 · 몰린 곳 · 올릴 곳 1위와 2위</b><div class="nx">다음 → 6. 돈 버는 모습 보기</div></div>
+    <div class="key">반응이 큰 것부터 보고, 내가 올릴 곳까지 정해요. <mark>검색되는 AI</mark>에서 넣으세요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>9-5b · 5 / 8 · 결과 예시</span><span class="p">38/46</span></div>
+    <h3>5번을 넣으면 이런 보고서를 받아요</h3>
+    <p style="color:var(--deep);font-weight:700">“운동 많이 하는 고학년 아들 둘 키우기”는 봐 줄 사람이 있는 주제예요. 질문은 <mark>맘카페</mark>에, 구경은 <mark>유튜브</mark>에 몰려 있어요.</p>
+    <div class="lbl">반응이 큰 것</div>
+    <div class="vid"><span class="big num">72,419회</span> <span class="small">· 2주 만에</span><div class="ti">초등 때 ‘완결력’ 잡아 중학교까지 걱정 없는 공부법</div><div class="small">유튜브 · 국풀TV (구독자 3.68만)</div><div><span class="tag">구독자의 2배가 봤어요</span> 겨울방학 직전에, 중학교 걱정을 제목에 그대로 넣었어요.</div></div>
+    <div class="vid"><span class="big num">157,315회</span><div class="ti">공부 잘하는 아이로 키우고 싶다면? 먼저 운동을 시켜라</div><div class="small">유튜브 · EBS 컬렉션 (구독자 136만)</div><div><span class="tag">가장 많이 본 영상</span> “운동이냐 공부냐”라는 고민에 한쪽 답을 분명히 줘요.</div></div>
+    <div class="vid"><span class="big num">9,229회</span><div class="ti">정리 욕구 올라오는 영상 | 현실 집 청소</div><div class="small">유튜브 · 아이둘 엄마의 정리정돈 (구독자 461명)</div><div><span class="tag">작은 계정인데 잘됨 · 구독자의 20배</span> 꾸미지 않은 실제 집을 그대로 보여 줘요.</div></div>
+    <div class="vid"><span class="big num">57,739회</span><div class="ti">“초등 때 죽어라 예체능만 시켜도 이렇게 자랍니다!”</div><div class="small">유튜브 · 교집합 스튜디오 (구독자 17.3만)</div><div><span class="tag">내 재료와 가장 가까운 이야기</span> 먼저 키워 본 사람의 결과를 보여 줘요.</div></div>
+    <p class="small">어사이드에서 돌려 본 결과를 보고서 모양으로 옮긴 예시예요 · PDF에는 첫 줄 4개만 보여요</p>
+    <div class="key">반응이 큰 것부터 보고, 그다음에 곳곳에서 오가는 이야기를 봐요.</div>
+  </article>
+
+  <!-- P6 -->
+  <article class="card" id="p6">
+    <div class="pg"><span>9-6 · 6 / 8</span><span class="p">39/46</span></div>
+    <h3>6. 돈 버는 모습 보기</h3>
+    <div class="flow">
+      <div class="step"><span class="s">① 고르기</span><br><b>3~5명</b><div class="small">돈 버는 모습이 보이는 분만 · 프로필, 정보란, 링크, 검색 결과까지 살펴봐요</div></div>
+      <div class="arrow">↓</div>
+      <div class="step"><span class="s">② 풀어 보기</span><br><b>돈이 되는 길</b><div class="small">직접 본 것을 적고, 본 사람이 어떤 순서로 손님이 되는지 풀어 줘요 · 해외 수익 보고도 참고로</div></div>
+      <div class="arrow">↓</div>
+      <div class="step"><span class="s">③ 나에게 맞추기</span><br><b>방식 2 · 곳 2</b><div class="small">내 상황에서 어떤 뜻인지 · 나에게 맞는 방식 2가지 · 꾸준히 올릴 곳 2곳</div></div>
+      <div class="arrow">↓</div>
+      <div class="step dark"><span class="s">④ 같이 정하기</span><br><b>첫 콘텐츠 1개</b><div style="font-size:13px">후보 2~3개를 보고 AI와 의논하면서 정해요</div></div>
+    </div>
+    <p class="small" style="margin-top:8px">예) 공부 정보 글을 저장한 엄마가 → 무료 자료를 받고 → 전자책을 사고 → 상담을 신청해요<br>해외 크리에이터가 “이만큼 벌었어요”라고 스스로 밝힌 글도 2~3개 찾아 줘요.</p>
+    <details><summary>프롬프트 전체 글 보기 (9-6a)</summary>
+<div class="prompt" id="t6">앞에서 찾은, 반응이 살아 있는 콘텐츠를 만드는 크리에이터들이 어떻게 돈을 벌고 있는지 알고 싶어요.
+
+<span class="hd">1. 앞의 보고서에 나온 크리에이터 가운데 활동이 왕성하고, 돈을 벌고 있는 모습이 보이는 분을 3~5명 골라 주세요.</span>
+- 고르기 전에 한 분 한 분을 자세히 살펴봐 주세요. 프로필 소개, "더보기", 채널 정보란, 걸어 둔 링크(눌러서 열어 보기), 묶어 둔 글 묶음, 최근 글 10개, 그리고 그분 이름으로 검색한 결과까지 봐 주세요.
+- 그렇게 살펴봐도 수익 모델이 보이지 않는 분은 표에 넣지 말아 주세요. "수익이 없어 보인다"는 줄은 쓰지 않아도 돼요.
+
+<span class="hd">2. 고른 분마다 어떤 콘텐츠로 어떤 수익을 만들고 있는지 적어 주세요.</span>
+- [본 것]: 직접 본 것을 링크와 함께 적어 주세요. 예) 프로필에 전자책 링크가 있다, 글에 "협찬"·"광고" 표시가 붙어 있다, 공동구매 글이 있다, 채널 정보란에 자기 회사 홈페이지가 걸려 있다
+- [돈이 되는 길]: 본 것을 바탕으로, 이런 경우 보통 어떤 길로 돈이 되는지 친절하게 풀어 주세요. "~일 것 같다" 한마디로 끝내지 말고, 콘텐츠를 본 사람이 어떤 순서로 손님이 되는지 한두 문장으로 적어 주세요.
+  예) 공부 정보 글을 저장한 엄마가 → 댓글로 자료를 받고 → 프로필 링크에서 전자책을 사고 → 더 궁금하면 상담을 신청해요.
+- 금액까지 짐작하실 필요는 없어요.</div>
+<span class="cut">⚠ PDF에는 여기까지만 담겨 있어요. 나머지는 원본 숙제 페이지의 [전체 복사]로 받으세요.</span>
+<div class="btns"><button class="btn" onclick="copyT('t6')">보이는 부분 복사</button></div>
+    </details>
+    <div class="out"><span class="s">이 단계에서 나오는 것</span><b>나에게 맞는 방식 2가지 · 꾸준히 올릴 곳 2곳 · 첫 콘텐츠 1개</b><div class="nx">다음 → 7. 제목과 첫 줄</div></div>
+    <div class="key">남이 버는 모습을 보고, 내 첫 콘텐츠 하나를 정해요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>9-6b · 6 / 8 · 결과 예시</span><span class="p">41/46</span></div>
+    <h3>6번을 넣으면 이런 결과를 받아요</h3>
+    <p style="color:var(--deep);font-weight:700">앞에서 찾은 분들은 콘텐츠만으로 버는 것이 아니었어요. <mark>전자책, 공동구매, 학원과 교재, 강연</mark>처럼 콘텐츠 뒤에 파는 것이 하나씩 있었어요.</p>
+    <div class="cmp"><div class="h">코지맘 <span class="small">인스타그램 · 팔로워 10.1만</span></div>
+      <div class="small">본 것 · 프로필 링크를 열면 자기 쇼핑몰이 나와요. “전자책 21종 · 14,900원부터”라고 적혀 있고, 묶음은 2만~5만 원대예요. “유료 코칭 문의”와 쿠팡 링크 묶음(공부 꿀템, 영양제)도 걸려 있어요.</div>
+      <div class="good">공부 정보 글을 저장한 엄마가 → 댓글로 무료 자료를 받고 → 쇼핑몰에서 전자책을 사고 → 더 궁금하면 코칭을 신청해요.</div>
+      <div class="small">이런 계정은 보통 자기 자료를 파는 것이 가운데에 있고, 물건 링크 수수료가 곁에 붙어요.</div></div>
+    <div class="cmp"><div class="h">정리왕 <span class="small">유튜브 · 구독자 42.1만</span></div>
+      <div class="small">본 것 · 블로그에 “정리왕x헨더슨 사각싱크볼 공동구매 … 699,000원” 글, 자기 쇼핑몰 “채비하다”. 인스타그램(팔로워 12만)에는 “#광고” 표시가 붙은 소파, 침대, 가구 글과 “#협찬” 욕실 글, 직접 기획한 시스템장을 “100명 한정 10% 할인”으로 연 글. 책, 강연, “자격증 교육” 묶음, 정리 서비스 회사의 대표라고 적혀 있어요.</div>
+      <div class="good">정리 영상을 본 사람이 → “저 싱크볼 어디 거예요?”를 묻고 → 공동구매 글에서 사요.</div>
+      <div class="small">살림 채널은 보통 써 본 물건의 협찬과 광고, 공동구매가 먼저 붙어요. 규모가 커지면 자기 이름으로 기획한 물건과 쇼핑몰, 책, 강연으로 넓어져요.</div></div>
+    <div class="cmp"><div class="h">국풀TV <span class="small">유튜브 · 구독자 3.68만</span></div>
+      <div class="small">본 것 · 채널 정보란의 링크 다섯 개가 모두 같은 회사의 사업이에요. 국어 학원, 문해원 두 곳, 교재 쇼핑몰이에요. 교재 쇼핑몰에는 “초등 문해력 5개월 과정 정기배송 144,000원”이 …</div>
+      <div class="good">공부법 영상을 본 부모가 → 설명란의 책이나 학원 상담 전화를 보고 → 교재를 사거나 학원에 문의해요.</div>
+      <div class="small">이런 채널은 보통 영상으로 버는 것보다, 영상이 본업의 손님을 데려오는 몫이 커요.</div></div>
+    <p class="small">5번 보고서의 분들을 직접 열어 보고 6번을 돌린 결과예요 · 원본은 “네 분” 중 세 분까지 PDF에 보여요</p>
+    <div class="key">남이 버는 모습을 보고, 내 첫 콘텐츠 하나를 AI와 같이 정해요.</div>
+  </article>
+
+  <!-- P7 -->
+  <article class="card" id="p7">
+    <div class="pg"><span>9-7 · 7 / 8</span><span class="p">42/46</span></div>
+    <h3>7. 제목과 첫 줄</h3>
+    <div class="flow">
+      <div class="step"><span class="s">① 되짚기</span><br><b>시장의 분위기</b><div class="small">사람들이 궁금해한 것 · 반응이 큰 글의 공통점 · 사람들이 실제로 쓰는 말 · 돈이 되는 길</div></div>
+      <div class="arrow">↓</div>
+      <div class="step"><span class="s">② 제목 쓰기</span><br><b>제목 10개</b><div class="small">내가 한 말과 내 숫자를 넣고 · 사람들이 쓰는 말을 살려서 · 다가올 일에 맞춘 것도 2~3개</div></div>
+      <div class="arrow">↓</div>
+      <div class="step"><span class="s">③ 근거 붙이기</span><br><b>왜 누를지</b><div class="small">누가 누를지 · 앞에서 본 무엇과 닮았는지 · 내 재료 중 무엇으로 채울지</div></div>
+      <div class="arrow">↓</div>
+      <div class="step dark"><span class="s">④ 올릴 곳에 맞추기</span><br><b>★ 3개를 곳마다</b><div style="font-size:13px">눌러 볼 가능성이 높은 3개를 올릴 곳 1위·2위에 맞춰 제목과 첫 줄을 따로 써 줘요</div></div>
+    </div>
+    <p class="small" style="margin-top:8px">유튜브는 제목과 썸네일 글자 · 인스타그램은 첫 장 큰 글자 · 스레드는 첫 문장 · 블로그는 검색하는 말이 든 제목<br>이건 앞에서 살펴본 것을 바탕으로 한 예상이에요. 꼭 그렇게 된다는 뜻은 아니에요.</p>
+    <details><summary>프롬프트 전체 글 보기 (9-7a)</summary>
+<div class="prompt" id="t7">지금까지 살펴본 것을 먼저 되짚고, 그것을 바탕으로 제 콘텐츠의 제목을 정해 주세요.
+
+<span class="hd">1. 1번부터 6번까지 나온 것을 짧게 되짚어 주세요.</span>
+- 사람들이 무엇을 궁금해했는지 ([1위] 갈래, ★ 갈래, [형광펜] 질문)
+- 반응이 큰 글과 영상에 어떤 공통점이 있었는지 (제목에 무엇을 넣었는지, 어떤 모양이었는지, 언제 올렸는지)
+- 사람들이 실제로 쓰는 말 (댓글, 카페 질문, 자동완성 검색어)
+- 돈이 되는 길은 무엇이었는지
+이 네 가지를 "지금 이 시장의 분위기"로 서너 줄에 정리해 주세요.
+
+<span class="hd">2. 그 분위기에 비추어, 제가 인터뷰에서 꺼낸 재료로 만들 콘텐츠의 제목을 10개 써 주세요.</span>
+- 제목마다 제가 실제로 한 말이나 제 숫자를 한 군데 이상 넣어 주세요.
+- 사람들이 실제로 쓰는 말을 제목에 살려 주세요.
+- 다가올 일과 맞물리는 제목을 2~3개 넣고, 언제 올리면 좋은지 붙여 주세요.
+- 6번에서 같이 정한 첫 콘텐츠의 제목은 꼭 넣어 주세요.</div>
+<span class="cut">⚠ PDF에는 여기까지만 담겨 있어요. 나머지는 원본 숙제 페이지의 [전체 복사]로 받으세요.</span>
+<div class="btns"><button class="btn" onclick="copyT('t7')">보이는 부분 복사</button></div>
+    </details>
+    <div class="out"><span class="s">이 단계에서 나오는 것</span><b>시장의 분위기 서너 줄 · 제목 10개와 근거 · ★ 3개의 곳별 제목과 첫 줄</b><div class="nx">다음 → 8. 오늘 밤 남길 기록</div></div>
+    <div class="key">시장을 보고 나서 정하는 제목이라, 왜 이 제목인지 납득이 돼요.</div>
+  </article>
+
+  <article class="card">
+    <div class="pg"><span>9-7b · 7 / 8 · 결과 예시</span><span class="p">44/46</span></div>
+    <h3>7번을 넣으면 이런 결과를 받아요</h3>
+    <div class="lbl">지금 이 시장의 분위기 · 1번부터 6번까지 본 것</div>
+    <ul class="plain">
+      <li><span class="small">사람들이 궁금해한 것</span><br>“운동 언제까지 시켜야 하나요”, “공부는 언제부터”, “중학교 가서 뒤처질까”. 맘카페 다섯 곳에서 봤어요.</li>
+      <li><span class="small">반응이 큰 글의 공통점</span><br>걱정을 제목에 그대로 넣어요. 한쪽 답을 분명히 말해요. 숫자를 넣어요. 꾸미지 않은 실제 집을 보여 줘요. 방학 직전에 올려요.</li>
+      <li><span class="small">사람들이 실제로 쓰는 말</span><br>예비중1 겨울방학, 운동 공부 병행, 30분 정리, 아들 둘</li>
+      <li><span class="small">돈이 되는 길</span><br>자기 경험을 정리한 전자책, 살림 물건의 공동구매와 협찬</li>
+    </ul>
+    <div class="lbl">내 이야기로 만든 제목 10개 · ★는 눌러 볼 가능성이 가장 높다고 보는 3개</div>
+    <div class="cmp"><div class="h">★ 아들 둘이 어질러 놓은 집, 30분에 끝내는 순서</div><div class="small">누가 · 아들 둘 엄마, 살림하는 엄마 / 채울 재료 · 30분 정리</div><div class="small">왜 · 구독자 461명 채널의 “현실 집 청소”가 9천 번 읽혔어요. 꾸미지 않은 집과 “30분”이라는 숫자가 닮았어요.</div></div>
+    <div class="cmp"><div class="h">★ 예비 중1인데 학원을 하나도 안 보내요. 대신 운동은 이렇게 시켜요 <span class="tag">12월 27일쯤 올리기</span></div><div class="small">누가 · 6학년 엄마 / 채울 재료 · 운동시키기</div><div class="small">왜 · 겨울방학 직전에 중학교 걱정을 제목에 넣은 영상이 2주 만에 7만 번 읽혔어요. “예비중1 겨울방학”은 자동완성에도 떠요.</div></div>
+    <div class="cmp"><div class="h">★ “운동 언제까지 시켜야 하나요?”에 6학년 엄마가 답해요</div><div class="small">누가 · 고학년 엄마 / 채울 재료 · 운동시키기</div><div class="small">왜 · 맘카페 다섯 곳에서 이 질문을 그대로 봤어요. 사람들이 쓰는 말을 제목으로 옮겼어요.</div></div>
+    <div class="cmp"><div class="h">4. “근육이 생겨야 될 때 근육을 만드는 게 맞다” 우리 집이 운동을 …</div><div class="small">누가 · 고학년 엄마 / 채울 재료 · 운동시키기</div><div class="small">왜 · “먼저 운동을 시켜라” 영상이 15만 번 읽혔어요. 한쪽 답을 분명히 말하는 제목이에요.</div></div>
+    <p class="small">앞의 보고서와 재료로 7번을 돌린 결과예요 · PDF에는 4번째 제목 일부까지만 보여요</p>
+    <div class="key">시장을 보고 나서 정한 제목이라, 제목마다 까닭이 붙어 있어요.</div>
+  </article>
+
+  <!-- P8 -->
+  <article class="card" id="p8">
+    <div class="pg"><span>9-8 · 8 / 8</span><span class="p">45/46</span></div>
+    <h3>8. 오늘 밤 남길 기록</h3>
+    <div class="flow">
+      <div class="step"><span class="s">① 무엇으로</span><br><b>글 문서 (.md)</b><div class="small">예쁘게 꾸미지 않아요 · AI가 읽기 좋은 글로 · 사용량도 적게 들어요</div></div>
+      <div class="arrow">↓</div>
+      <div class="step"><span class="s">② 얼마나</span><br><b>넉넉하게</b><div class="small">내가 한 말 그대로 · 링크와 숫자까지 · 제목 10개와 근거까지</div></div>
+      <div class="arrow">↓</div>
+      <div class="step"><span class="s">③ 하나 더</span><br><b>내가 고른 것</b><div class="small">AI의 제안 가운데 받아들인 것, 고친 것, 받아들이지 않은 것과 까닭</div></div>
+      <div class="arrow">↓</div>
+      <div class="step dark"><span class="s">④ 어디에</span><br><b>폴더에 쌓기</b><div style="font-size:13px">날짜 순서로 쌓아 두고 다음에 AI에게 주면서 “이어서 해 주세요”</div></div>
+    </div>
+    <p class="small" style="margin-top:8px">담는 것: 나 · 재료 · 보는 사람 · 질문 · 다가올 일 · 시장 · 돈이 되는 길 · 올릴 곳 · 제목 · 첫 콘텐츠 · 고른 것 · 다음 할 일<br>보기 좋은 한 장이 갖고 싶은 분은 숙제 페이지 맨 아래 보너스를 쓰세요.</p>
+    <details><summary>프롬프트 전체 글 보기 (9-8a)</summary>
+<div class="prompt" id="t8">오늘 이 대화에서 나온 것을 마크다운(.md) 문서 하나로 정리해 주세요.
+다음에 제가 AI에게 이 문서를 주고 이어서 일할 거예요. 그러니 짧게 줄이지 말고, 뜻이 있는 내용은 넉넉하게 담아 주세요.
+
+<span class="hd">[만드는 법]</span>
+- 파일을 만들 수 있으면 "2026-12-01-내재료와-첫콘텐츠.md"처럼 오늘 날짜로 시작하는 이름의 파일로 만들어 주세요. 파일을 못 만들면 코드 블록 하나에 통째로 담아 주세요. 제가 복사해서 저장할게요.
+- 보기 좋게 꾸미지 않아도 돼요. 그림 없이 제목과 목록으로만 써 주세요.
+- 제가 한 말은 따옴표에 넣어 그대로 옮겨 주세요. 줄이면서 제 말을 바꾸지 말아 주세요.
+- 직접 본 것과 짐작은 나눠 적고, 링크와 숫자는 빠뜨리지 말아 주세요.
+- 대화가 길어서 앞부분이 흐릿하면 지어내지 말고 "다시 확인 필요"라고 적어 주세요.
+
+<span class="hd">[문서에 담을 것]</span>
+<span class="hd">0. 맨 위: 오늘 날짜, 이 문서가 무엇인지 한 줄, "3개월짜리 임시 정리"라는 말</span>
+<span class="hd">1. 나: 한 줄 소개, 가고 싶은 방향, 파는 것, 조심할 것</span></div>
+<span class="cut">⚠ PDF에는 여기까지만 담겨 있어요. 나머지는 원본 숙제 페이지의 [전체 복사]로 받으세요.</span>
+<div class="btns"><button class="btn" onclick="copyT('t8')">보이는 부분 복사</button></div>
+    </details>
+    <div class="out"><span class="s">이 단계에서 나오는 것</span><b>다음에 이어서 쓸 기록 문서 하나</b></div>
+    <div class="key">오늘 밤 찾는 건 정답이 아니라 <mark>3개월짜리 임시 후보</mark>예요.</div>
+  </article>
+
+  <article class="card">
+    <h3>📌 오늘 강의, 핵심 한 줄로 다시 보기</h3>
+    <ol class="n">
+      <li>보는 이의 <b>고통을 확인하고</b>, 함께하는 사람들의 <b>고통을 덜어 줘라</b></li>
+      <li>재료가 아니라 <b>표현</b>이 갈랐다 — 시선 · 양(50개) · 주제(하다 보면 잡힌다)</li>
+      <li>열 분 중 여섯 분 넘게 <b>Grade 1·2</b>, 뒤처진 자리가 아니다</li>
+      <li>모든 막막함은 결국 <b>“무엇을 올릴까”</b> = 주제 선정</li>
+      <li>캐는 일은 스킬이, <b>대답은 많이·길게</b> 내가</li>
+      <li>프롬프트 1→8 순서대로, <b>한 대화창</b>에서 (5번만 검색되는 AI)</li>
+      <li>오늘 찾는 건 정답이 아니라 <b>3개월짜리 임시 후보</b></li>
+    </ol>
+  </article>
+
+  <div class="toc-end"><a href="#c1">↑ 맨 위로</a></div>
+  <p class="foot">원본: OCMD 3기 1강 강의자료 (PDF 46장) · 모바일 세로 보기용으로 재구성 · © 2026 OCMD</p>
+</section>
+</main>
+
+<div class="toast" id="toast">복사했어요</div>
+
+<script>
+var themes=['light','dark'];var currentTheme=0;
+function cycleTheme(){currentTheme=(currentTheme+1)%themes.length;var t=themes[currentTheme];document.documentElement.className='theme-'+t;try{localStorage.setItem('ocmd-theme',t)}catch(e){}if(typeof onThemeChange==='function')onThemeChange(t)}
+try{var saved=localStorage.getItem('ocmd-theme');if(saved&&themes.indexOf(saved)!==-1){currentTheme=themes.indexOf(saved);document.documentElement.className='theme-'+saved}}catch(e){}
+function toggleMenu(){document.getElementById('menuDropdown').classList.toggle('open')}
+document.addEventListener('click',function(e){var c=document.querySelector('.menu-container');if(c&&!c.contains(e.target))document.getElementById('menuDropdown').classList.remove('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('menuDropdown').classList.remove('open')});
+function downloadPNG(){var m=document.querySelector('.menu-container');var tb=document.querySelector('.topbar');m.style.display='none';tb.style.display='none';
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('visible')});
+  htmlToImage.toPng(document.getElementById('main-content'),{pixelRatio:2,backgroundColor:getComputedStyle(document.body).backgroundColor}).then(function(u){var a=document.createElement('a');a.download='ocmd-3gi-1gang-mobile.png';a.href=u;a.click()}).finally(function(){m.style.display='';tb.style.display=''})}
+
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1400)}
+function copyT(id){var txt=document.getElementById(id).innerText;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('복사했어요')},function(){fallbackCopy(txt)})}else{fallbackCopy(txt)}}
+function fallbackCopy(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('복사했어요')}catch(e){toast('길게 눌러 직접 복사해 주세요')}document.body.removeChild(ta)}
+
+/* scale 1~5 */
+var sc=document.querySelectorAll('#scale span');
+sc.forEach(function(s,i){s.addEventListener('click',function(){sc.forEach(function(x){x.classList.remove('on')});s.classList.add('on');try{localStorage.setItem('ocmd-scale',i)}catch(e){}})});
+try{var sv=localStorage.getItem('ocmd-scale');if(sv!==null&&sc[sv])sc[sv].classList.add('on')}catch(e){}
+
+/* Grades */
+var G=[
+ ['출발','G1','관심','남의 콘텐츠를 보기만 하고, 제 콘텐츠는 아직 올려 보지 않았어요.',['내 경험 중 무엇을 콘텐츠로 만들지 모르겠어요.','남들과 다른 나만의 이야기가 없는 것 같아요.','아는 사람이 볼까 봐, 얼굴 나오는 건 아직 자신이 없어요.']],
+ ['출발','G2','시도','콘텐츠를 올리고 있지만 들쭉날쭉하고, 아직은 어색해요.',['올려도 보는 사람이 적고 반응이 없어요.','하나 올리고 나면 지쳐서 다음 게 안 이어져요.','조회수 한 번 보고 마음이 오르락내리락해요.']],
+ ['출발','G3','감지','어떤 콘텐츠를 올리면 반응이 올지 조금씩 감이 와요.',['이건 반응이 오고 저건 안 오는데, 왜 그런지는 아직 모르겠어요.','할 줄 아는 건 많은데, 뭘 살리고 뭘 합칠지 모르겠어요.','보는 사람은 있는데, 팔로워나 구매로는 안 넘어와요.']],
+ ['정체성','G4','보임','잘된 콘텐츠를 보면 왜 잘됐는지 이제 이유가 보여요.',['남의 건 왜 잘됐는지 보이는데, 내 걸로 만들려면 손이 안 가요.','비슷한 콘텐츠가 너무 많아서, 저는 뭐로 달라야 할지 모르겠어요.','방향은 조금 알겠는데, 돈이 되는 길은 아직 안 보여요.']],
+ ['정체성','G5','이해','콘텐츠 수업을 들으면 내 계정에 어떻게 적용할지 아이디어가 바로 떠올라요.',['아이디어는 넘치는데, 올리기까지가 오래 걸려요.','고민이 너무 많은 게 고민이에요.','좋아하는 걸 매출로 잇는 게 어려워요.']],
+ ['정체성','G6','판별','계정에서 할 말과 하지 않을 말을 분명히 알고, 일관된 메시지를 내보내고 있어요.',['무엇을 얼마에 팔아야 할지 모르겠어요.','조회수는 나오는데, 팔로워나 댓글로는 안 이어져요.','계정이 여러 개로 흩어져 있어서, 하나에 힘을 모으고 싶어요.']],
+ ['확장','G7','첫 확장','제 콘텐츠를 보고 문의하고 구매해 주시는 분들이 생겼어요.',['반응은 있는데 문의나 구매로 늘 이어지진 않아요.','한 번 잘 팔렸는데, 그 뒤로 매출이 들쭉날쭉해요.','이걸로 돈이 되긴 하는구나 싶어요. 그런데 소문이 빨리 안 나요.']],
+ ['확장','G8','안정적 확장','제 콘텐츠를 보고 구매하시는 고객이 꾸준히 있고, 다시 찾아오는 고객도 꽤 많아요.',['팔로워는 늘었는데, 저를 정확히 아는 사람은 줄어든 것 같아요.','몇 년째 비슷한 숫자에서 멈춰 있어요.','주문은 꾸준한데, 제가 갈아 넣어야만 돌아가요.']],
+ ['확장','G9','생태계 확장','제 관점을 좋아하는 팬이 있고, 단골 고객이 주변에 저를 추천해 줘요.',['시간과 체력이 부족해 꾸준히 올리기 어려워요.','처음엔 저밖에 없었는데, 비슷한 사람이 많아져서 밀리는 느낌이에요.','예전엔 거리낌 없이 말했는데, 요즘은 저도 모르게 저를 검열해요.']],
+ ['열린 세계','G10','자기 세계 구축','브랜드·메시지·상품이 사업적으로 잘 정리돼 있고, 협업과 인터뷰 요청이 활발하게 들어와요.',['AI로 일을 시스템으로 만들고 싶은데, 제 색깔이 흐려질까 봐 걱정돼요.','어떻게 하면 팔리는지는 아는데, 만들 힘이 없어요.','이 방향이 맞는지, 이 색깔로 다음 팬을 모을 수 있을지 다시 묻게 돼요.']],
+ ['열린 세계','G11','영향력 확장','업계에서 영향력과 신뢰가 확고해진 자리예요. (설문지에 없던 Grade · 2기 교재 설명)',['업계에서 제 이름을 알아보고, 같이 하자는 제안이 와요.','콘텐츠 말고 책·강의·상품으로 제 이름을 넓혀야 할 때예요.','노동이 아닌 시스템으로 돈을 벌고 싶어요.']],
+ ['열린 세계','G12','새로운 세계 열기','다른 나라, 여러 플랫폼으로 넓어지는 자리예요. (설문지에 없던 Grade · 2기 교재 설명)',['한국 밖에서도, 다른 플랫폼에서도 통할까 싶어요.','제 이름이 아니라 브랜드로 팔리는 회사를 만들고 싶어요.','제가 없어도 돌아가는 사업으로 성장하고 싶어요.']]
+];
+var starred={};try{starred=JSON.parse(localStorage.getItem('ocmd-stars')||'{}')}catch(e){}
+var gh='',lastGroup='';
+G.forEach(function(g){
+  if(g[0]!==lastGroup){gh+='<div class="lbl" style="margin-top:16px">'+g[0]+'</div>';lastGroup=g[0]}
+  gh+='<div class="grade'+(starred[g[1]]?' starred':'')+'" data-g="'+g[1]+'"><div class="gh"><button class="star" aria-label="'+g[1]+' 별표">'+(starred[g[1]]?'★':'☆')+'</button><div><span class="gn">'+g[1]+'</span> <span class="gt">'+g[2]+'</span></div></div><div class="gs">'+g[3]+'</div><details><summary>자주 하는 혼잣말</summary><ul class="plain">'+g[4].map(function(x){return '<li>“'+x+'”</li>'}).join('')+'</ul></details></div>';
+});
+document.getElementById('grades').innerHTML=gh;
+document.querySelectorAll('.grade .star').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.grade');var k=c.getAttribute('data-g');c.classList.toggle('starred');var on=c.classList.contains('starred');b.textContent=on?'★':'☆';if(on)starred[k]=1;else delete starred[k];try{localStorage.setItem('ocmd-stars',JSON.stringify(starred))}catch(e){}})});
+
+/* grade distribution bars */
+var D=[[1,'남의 콘텐츠를 보기만 하고, 제 콘텐츠는 아직 올려 보지 않았어요',135],[2,'콘텐츠를 올리고 있지만 들쭉날쭉하고, 아직은 어색해요',160],[3,'어떤 콘텐츠를 올리면 반응이 올지 조금씩 감이 와요',29],[4,'잘된 콘텐츠를 보면 왜 잘됐는지 이제 이유가 보여요',31],[5,'콘텐츠 수업을 들으면 내 계정에 어떻게 적용할지 아이디어가 바로 떠올라요',16],[6,'계정에서 할 말과 하지 않을 말을 분명히 알고, 일관된 메시지를 내보내고 있어요',10],[7,'제 콘텐츠를 보고 문의하고 구매해 주시는 분들이 생겼어요',27],[8,'제 콘텐츠를 보고 구매하시는 고객이 꾸준히 있고, 다시 찾아오는 고객도 꽤 많아요',17],[9,'제 관점을 좋아하는 팬이 있고, 단골 고객이 주변에 저를 추천해 줘요',29],[10,'브랜드·메시지·상품이 사업적으로 잘 정리돼 있고, 협업과 인터뷰 요청이 활발하게 들어와요',7]];
+document.getElementById('gradebars').innerHTML=D.map(function(d){return '<div class="bar'+(d[0]<=2?' top':'')+'"><div class="t"><span><b>G'+d[0]+'</b> '+d[1]+'</span><b>'+d[2]+'명</b></div><div class="tr"><i style="width:'+(d[2]/160*100)+'%"></i></div></div>'}).join('');
+
+/* categories */
+var C=[['무엇을 올릴까 [1위]',16],['시간과 순서',10],['가르치는 일',7],['돈과 결과',6],['마음과 걱정',4],['실제 사례',4],['사람과 소개',3]];
+document.getElementById('cats').innerHTML=C.map(function(c,i){return '<div class="bar'+(i===0?' top':'')+'"><div class="t"><span>'+c[0]+'</span><b>'+c[1]+'</b></div><div class="tr"><i style="width:'+(c[1]/16*100)+'%"></i></div></div>'}).join('');
+
+/* scroll progress + active chip */
+var secs=[].slice.call(document.querySelectorAll('section.ch'));var chips=[].slice.call(document.querySelectorAll('#chips a'));
+function onScroll(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById('prog').style.width=p+'%';
+  var cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<140)cur=i});
+  chips.forEach(function(c,i){c.classList.toggle('on',i===cur)});
+  document.getElementById('nowtitle').textContent='OCMD 3기 1강 · '+secs[cur].getAttribute('data-t');
+  var a=chips[cur];if(a&&a.dataset.last!=='1'){chips.forEach(function(x){x.dataset.last=''});a.dataset.last='1';var box=document.getElementById('chips');box.scrollTo({left:a.offsetLeft-16,behavior:'smooth'})}}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* reveal */
+document.querySelectorAll('[data-reveal]').forEach(function(el){el.classList.add('reveal')});
+var observer=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:0.02});
+document.querySelectorAll('.reveal').forEach(function(el){observer.observe(el)});
+</script>
+</body>
+</html>
